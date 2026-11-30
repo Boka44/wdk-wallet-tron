@@ -21,6 +21,40 @@ const ACCOUNT = {
 const MESSAGE = 'Dummy message to sign.'
 const MESSAGE_SIGNATURE = '0x67b1e4bb9a9b070cd60776ceab1ff4d7c4d4997bb5b4a71757da646f75d847e6600c22d8d83caa13d42c33099f75ba5ec30390467392aa78a3e5319da6c30e291b'
 
+const TYPED_DATA = {
+  domain: {
+    name: 'GasFreeController',
+    version: 'V1.0.0',
+    chainId: '728126428',
+    verifyingContract: 'TFFAMQLZybALaLb4uxHA9RBE7pxhUAjF3U'
+  },
+  types: {
+    PermitTransfer: [
+      { name: 'token', type: 'address' },
+      { name: 'serviceProvider', type: 'address' },
+      { name: 'user', type: 'address' },
+      { name: 'receiver', type: 'address' },
+      { name: 'value', type: 'uint256' },
+      { name: 'maxFee', type: 'uint256' },
+      { name: 'deadline', type: 'uint256' },
+      { name: 'version', type: 'uint256' },
+      { name: 'nonce', type: 'uint256' }
+    ]
+  },
+  message: {
+    token: 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t',
+    serviceProvider: 'TKtWbdzEq5ss9vTS9kwRhBp5mXmBfBns3E',
+    user: 'TKtWbdzEq5ss9vTS9kwRhBp5mXmBfBns3E',
+    receiver: 'TKtWbdzEq5ss9vTS9kwRhBp5mXmBfBns3E',
+    value: '1',
+    maxFee: '1',
+    deadline: 1,
+    version: 1,
+    nonce: 0
+  }
+}
+const TYPED_DATA_SIGNATURE = '0x55f6da47fdff8b72a98ce5df22c782654de8fb7ddc07b3485e021723bf642a883e4a28926cb6c2c52e874a2a6f65823d01c870685413866c60654a9912d229ce1b'
+
 const sendRawTransactionMock = jest.fn()
 const getAccountMock = jest.fn()
 const getAccountResourcesMock = jest.fn()
@@ -223,6 +257,7 @@ describe('WalletAccountTron', () => {
 
     test.each([
       ['sign', (account) => account.sign('Dummy message to sign.')],
+      ['signTypedData', (account) => account.signTypedData(TYPED_DATA)],
       ['signTransaction', (account) => account.signTransaction({ to: RECIPIENT, value: 1 })],
       ['sendTransaction', (account) => account.sendTransaction({ to: RECIPIENT, value: 1 })],
       ['transfer', (account) => account.transfer({ token: RECIPIENT, recipient: RECIPIENT, amount: 1 })],
@@ -316,6 +351,14 @@ describe('WalletAccountTron', () => {
     test('should return the correct signature', async () => {
       const signature = await account.sign(MESSAGE)
       expect(signature).toBe(MESSAGE_SIGNATURE)
+    })
+  })
+
+  describe('signTypedData', () => {
+    test('should return the TIP-712 signature', async () => {
+      const signature = await account.signTypedData(TYPED_DATA)
+
+      expect(signature).toBe(TYPED_DATA_SIGNATURE)
     })
   })
 
