@@ -80,6 +80,14 @@ export default class WalletAccountTron extends WalletAccountReadOnlyTron impleme
      */
     sign(message: string): Promise<string>;
     /**
+     * Signs typed data according to TIP-712.
+     *
+     * @param {TypedData} typedData - The typed data to sign.
+     * @returns {Promise<string>} The signature, as a 0x-prefixed 65-byte hex string (r ‖ s ‖ v, with v in {27, 28}).
+     * @throws {DisposalError} If the wallet account has been disposed.
+     */
+    signTypedData(typedData: TypedData): Promise<string>;
+    /**
      * Signs a transaction.
      * A prebuilt transaction is signed as given, including its reference block and expiration.
      *
@@ -191,6 +199,7 @@ export type TronTransaction = import("./wallet-account-read-only-tron.js").TronT
 export type TronWalletConfig = import("./wallet-account-read-only-tron.js").TronWalletConfig;
 export type TronActivationFee = import("./wallet-account-read-only-tron.js").TronActivationFee;
 export type ISignerTron = import("./signers/signer-tron.js").ISignerTron;
+export type TypedData = import("./signers/signer-tron.js").TypedData;
 export type TronSignedTransaction = import("tronweb").Types.SignedTransaction;
 export type ApproveOptions = {
     /**

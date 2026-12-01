@@ -37,6 +37,7 @@ import PrivateKeySignerTron from './signers/private-key-signer-tron.js'
 /** @typedef {import('./wallet-account-read-only-tron.js').TronActivationFee} TronActivationFee */
 
 /** @typedef {import('./signers/signer-tron.js').ISignerTron} ISignerTron */
+/** @typedef {import('./signers/signer-tron.js').TypedData} TypedData */
 
 /** @typedef {import('tronweb').Types.SignedTransaction} TronSignedTransaction */
 
@@ -211,6 +212,19 @@ export default class WalletAccountTron extends WalletAccountReadOnlyTron {
     this._guardDisposed()
 
     return await this._signer.sign(message)
+  }
+
+  /**
+   * Signs typed data according to TIP-712.
+   *
+   * @param {TypedData} typedData - The typed data to sign.
+   * @returns {Promise<string>} The signature, as a 0x-prefixed 65-byte hex string (r ‖ s ‖ v, with v in {27, 28}).
+   * @throws {DisposalError} If the wallet account has been disposed.
+   */
+  async signTypedData (typedData) {
+    this._guardDisposed()
+
+    return await this._signer.signTypedData(typedData)
   }
 
   /**
