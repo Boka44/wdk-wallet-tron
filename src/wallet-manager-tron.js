@@ -92,13 +92,19 @@ export default class WalletManagerTron extends WalletManager {
      */
     this._config = config
 
-    /**
-     * The tron web client.
-     *
-     * @protected
-     * @type {ReturnType<typeof WalletAccountTron.initializeProvider>}
-     */
-    this._tronWeb = WalletAccountTron.initializeProvider(config)
+    try {
+      /**
+       * The tron web client.
+       *
+       * @protected
+       * @type {ReturnType<typeof WalletAccountTron.initializeProvider>}
+       */
+      this._tronWeb = WalletAccountTron.initializeProvider(config)
+    } catch (error) {
+      if (isSeed) this._defaultSigner.dispose()
+
+      throw error
+    }
   }
 
   /**
